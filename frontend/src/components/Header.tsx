@@ -79,16 +79,31 @@ export function Header() {
                   )}
                 </button>
 
-                {/* Dashboard */}
-                <Link
-                  to="/dashboard"
-                  className="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                >
-                  <LayoutDashboard className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
-                    Dashboard
-                  </span>
-                </Link>
+                {/* Admin Panel - Only for superusers */}
+                {user.is_superuser && (
+                  <Link
+                    to="/admin"
+                    className="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors border border-indigo-200"
+                  >
+                    <LayoutDashboard className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                    <span className="text-sm font-medium text-indigo-700 dark:text-indigo-300">
+                      Admin
+                    </span>
+                  </Link>
+                )}
+
+                {/* Dashboard - Only for regular users */}
+                {!user.is_superuser && (
+                  <Link
+                    to="/dashboard"
+                    className="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  >
+                    <LayoutDashboard className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-300">
+                      Dashboard
+                    </span>
+                  </Link>
+                )}
 
                 {/* Profile */}
                 <Link
@@ -161,14 +176,30 @@ export function Header() {
               <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
                 {user ? (
                   <>
-                    <Link
-                      to="/dashboard"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                    >
-                      <LayoutDashboard className="w-5 h-5" />
-                      <span>Dashboard</span>
-                    </Link>
+                    {/* Admin Panel - Only for superusers */}
+                    {user.is_superuser && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center space-x-3 px-3 py-2 rounded-lg text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors border border-indigo-200"
+                      >
+                        <LayoutDashboard className="w-5 h-5" />
+                        <span className="font-medium">Admin Panel</span>
+                      </Link>
+                    )}
+
+                    {/* Dashboard - Only for regular users */}
+                    {!user.is_superuser && (
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        <LayoutDashboard className="w-5 h-5" />
+                        <span>Dashboard</span>
+                      </Link>
+                    )}
+
                     <Link
                       to="/profile"
                       onClick={() => setIsMenuOpen(false)}

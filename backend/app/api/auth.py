@@ -30,7 +30,10 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
         email=user_data.email,
         username=user_data.username,
         hashed_password=hashed_password,
-        full_name=user_data.full_name
+        full_name=user_data.full_name,
+        role=user_data.role,
+        bio=user_data.bio,
+        position=user_data.position
     )
     
     db.add(new_user)
@@ -67,6 +70,7 @@ async def login(user_data: UserLogin, db: Session = Depends(get_db)):
         "id": str(user.id),
         "username": user.username,
         "is_superuser": bool(user.is_superuser),
+        "role": user.role.value if user.role else "member",
     })
 
     return {"access_token": access_token, "token_type": "bearer"}

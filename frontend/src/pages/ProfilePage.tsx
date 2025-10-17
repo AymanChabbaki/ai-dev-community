@@ -1,17 +1,21 @@
-import { User, Mail, MapPin, Calendar, Award, Edit, Save } from 'lucide-react';
+import { User, Mail, MapPin, Calendar, Award, Edit, Save, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import QRCode from 'qrcode.react';
+import { useAuth } from '../contexts/AuthContext';
 
 export function ProfilePage() {
+  const { user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   
-  // TODO: Fetch real user data
+  // Use logged-in user data from AuthContext
   const [profile, setProfile] = useState({
-    name: 'John Doe',
-    email: 'john.doe@example.com',
+    name: user?.full_name || user?.username || 'User',
+    email: user?.email || '',
     location: 'Casablanca, Maroc',
-    bio: 'Passionné d\'IA et de développement. Toujours à la recherche de nouveaux défis.',
+    bio: user?.is_superuser 
+      ? 'Administrateur de la plateforme AI Dev Club. Gestion de la communauté et organisation des événements.' 
+      : 'Passionné d\'IA et de développement. Toujours à la recherche de nouveaux défis.',
     joinDate: '2024-01-15',
     badges: ['Early Adopter', 'Event Organizer', 'Community Leader', 'AI Enthusiast', 'Top Contributor'],
   });
@@ -28,7 +32,15 @@ export function ProfilePage() {
             <div className="absolute inset-0 bg-black/10"></div>
             <div className="relative z-10 flex justify-between items-start">
               <div>
-                <h1 className="text-4xl font-bold mb-2">{profile.name}</h1>
+                <div className="flex items-center gap-3 mb-2">
+                  <h1 className="text-4xl font-bold">{profile.name}</h1>
+                  {user?.is_superuser && (
+                    <span className="inline-flex items-center gap-1 px-3 py-1 bg-yellow-400 text-yellow-900 rounded-lg text-sm font-semibold">
+                      <Shield className="w-4 h-4" />
+                      Admin
+                    </span>
+                  )}
+                </div>
                 <p className="text-indigo-100">{profile.email}</p>
               </div>
               <button
@@ -136,11 +148,18 @@ export function ProfilePage() {
             {/* Sidebar */}
             <div className="space-y-8">
               <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
-                <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-4xl font-bold relative">
                   {profile.name.split(' ').map(n => n[0]).join('')}
+                  {user?.is_superuser && (
+                    <div className="absolute -top-2 -right-2 w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center border-4 border-white">
+                      <Shield className="w-5 h-5 text-yellow-900" />
+                    </div>
+                  )}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-1">{profile.name}</h3>
-                <p className="text-gray-600 mb-4">Membre actif</p>
+                <p className="text-gray-600 mb-4">
+                  {user?.is_superuser ? 'Administrateur' : 'Membre actif'}
+                </p>
                 <div className="flex items-center justify-center gap-2 text-gray-600">
                   <Calendar className="w-4 h-4" />
                   <span className="text-sm">

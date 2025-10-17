@@ -1,11 +1,23 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
+export type UserRole = 
+  | 'super_admin'
+  | 'responsable_media'
+  | 'responsable_dev_ai'
+  | 'responsable_events'
+  | 'responsable_community'
+  | 'moderator'
+  | 'member';
+
 interface User {
   id: string;
   email: string;
   username: string;
   full_name?: string;
   is_superuser?: boolean;
+  role?: UserRole;
+  bio?: string;
+  position?: string;
 }
 
 interface AuthContextType {

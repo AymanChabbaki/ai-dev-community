@@ -1,11 +1,14 @@
 import { Calendar, Award, BarChart3, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
 export function DashboardPage() {
-  // TODO: Fetch real user data
+  const { user: authUser } = useAuth();
+  
+  // Use logged-in user data
   const user = {
-    name: 'John Doe',
+    name: authUser?.full_name || authUser?.username || 'User',
     badges: 5,
     eventsAttended: 8,
     upcomingEvents: 2,
